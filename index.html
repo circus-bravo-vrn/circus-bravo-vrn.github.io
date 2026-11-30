@@ -2091,19 +2091,35 @@
           submitBtn.textContent = 'Отправляем...';
         }
 
-        try {
-          const response = await fetch('https://script.google.com/macros/s/AKfycbwunKFMshfpvfEN4121OhvfjS9l_8MMf_GXezIRctLmznciveOrhbAST7oeEhsnu4Qr/exec', {
-            method: 'POST',
-            body: JSON.stringify({
-              name: name,
-              age: group,
-              phone: phone,
-              discipline: discipline
-            })
-          });
-          const result = await response.json().catch(() => ({ ok: response.ok }));
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbxhcvwd_tC_halOManVfzvPNBhsOdfP73SnwW3DPnOHpu8zz1nz3VlzUi59Gk6EDvZH/exec';
+        const payload = JSON.stringify({
+          name: name,
+          age: group,
+          phone: phone,
+          discipline: discipline
+        });
 
-          if (response.ok && result.ok !== false) {
+        try {
+          let sent = false;
+          try {
+            const response = await fetch(scriptUrl, {
+              method: 'POST',
+              body: payload
+            });
+            const result = await response.json().catch(() => ({ ok: response.ok }));
+            if (response.ok && result.ok !== false) {
+              sent = true;
+            }
+          } catch (corsErr) {
+            await fetch(scriptUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: payload
+            });
+            sent = true;
+          }
+
+          if (sent) {
             closeBookingModal();
             bookingForm.reset();
             studentPhoneInput.value = '+7 ';
