@@ -11,13 +11,20 @@
   <meta name="keywords" content="цирковая студия браво воронеж, акробатика для детей воронеж, аэройога воронеж, воздушное кольцо воронеж, ролики воронеж, лфк воронеж, хользунова 78а, владимира невского 13, цирковая школа браво" />
   <meta name="robots" content="index, follow" />
   <meta name="yandex-verification" content="7eec6c6217b8ec26" />
+  <link rel="canonical" href="https://circus-bravo-vrn.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://circus-bravo-vrn.github.io/" />
   <meta property="og:image" content="https://circus-bravo-vrn.github.io/images/logo.webp" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="682" />
   <meta property="og:image:alt" content="Цирковая студия «Браво» — Воронеж" />
   <meta property="og:title" content="Цирковая студия «Браво» — Воронеж (3+)" />
   <meta property="og:description" content="Акробатика, аэройога, воздушное кольцо, ролики, обручи, жонглирование, эквилибристика и ЛФК в Воронеже. Запись на пробное занятие!" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Цирковая студия «Браво» — Воронеж (3+)" />
+  <meta name="twitter:description" content="Акробатика, аэройога, воздушное кольцо, ролики, обручи, жонглирование, эквилибристика и ЛФК в Воронеже. Запись на пробное занятие!" />
+  <meta name="twitter:image" content="https://circus-bravo-vrn.github.io/images/logo.webp" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +54,7 @@
   }
   </script>
   <link rel="icon" type="image/png" href="/images/favicon.webp" />
+  <link rel="preload" as="image" href="/images/hero-ring.webp" fetchpriority="high" />
   <link rel="stylesheet" href="/dist/css/tailwind.css" />
   <script src="/dist/js/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,7 +72,7 @@
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Brand Logo -->
         <a href="#hero" class="flex items-center gap-3.5 pl-1 sm:pl-3 group shrink-0">
-          <img src="/images/favicon.webp" alt="Эмблема цирковой студии Браво" class="w-11 h-11 rounded-full object-cover shadow-lg border border-gold-400/70 group-hover:border-gold-300 transition-colors shrink-0" />
+          <img src="/images/favicon.webp" alt="Эмблема цирковой студии Браво" class="w-11 h-11 rounded-full object-cover shadow-lg border border-gold-400/70 group-hover:border-gold-300 transition-colors shrink-0" decoding="async" />
           <div>
             <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider gold-text leading-none block">БРАВО</span>
             <span class="text-[10px] uppercase tracking-[0.25em] text-gold-200/80 block mt-0.5">Цирковая студия <!-- === WINTER_THEME_START === --><span class="text-sky-200 ml-0.5" aria-hidden="true">❄</span><!-- === WINTER_THEME_END === --></span>
@@ -83,7 +91,7 @@
 
         <!-- Mobile Menu Button -->
         <div class="flex items-center lg:hidden">
-          <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="p-2 rounded-lg border border-gold-500/30 text-gold-200 hover:bg-velvet-800 transition-colors cursor-pointer">
+          <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-lg border border-gold-500/30 text-gold-200 hover:bg-velvet-800 transition-colors cursor-pointer">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -157,8 +165,9 @@
 
 
   <!-- Hero Section -->
+  <main id="mainContent">
   <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-14 overflow-hidden">
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"><picture><img src="/images/hero-ring.webp" alt="Девушка на воздушном кольце в студии Браво" class="h-[92%] w-auto max-w-none max-h-full mx-auto object-contain -translate-y-8 sm:-translate-y-10 opacity-85 hero-photo-fade"  srcset="/images/hero-ring-640.webp 640w, /images/hero-ring-960.webp 960w, /images/hero-ring.webp 1080w" sizes="(max-width:768px) 100vw, 45vw" /></picture></div>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"><picture><img src="/images/hero-ring.webp" alt="Девушка на воздушном кольце в студии Браво" class="h-[92%] w-auto max-w-none max-h-full mx-auto object-contain -translate-y-8 sm:-translate-y-10 opacity-85 hero-photo-fade"  srcset="/images/hero-ring-640.webp 640w, /images/hero-ring-960.webp 960w, /images/hero-ring.webp 1080w" sizes="(max-width:768px) 100vw, 45vw" decoding="async" /></picture></div>
     <div class="absolute inset-0 bg-gradient-to-b from-velvet-950/65 via-velvet-900/35 to-velvet-900/90"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-velvet-950/75 via-transparent to-velvet-950/75"></div>
 
@@ -960,6 +969,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Contact & Footer -->
   <footer id="contact" class="py-16 sm:py-20 bg-velvet-950 border-t border-gold-500/30">
@@ -1073,7 +1083,7 @@
   </div>
 
   <!-- Booking Modal -->
-  <div id="bookingModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+  <div id="bookingModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
     <div class="modal-panel relative w-full max-w-md my-auto rounded-3xl gold-border-glow bg-velvet-900 p-6 sm:p-8 shadow-2xl">
       <!-- === WINTER_THEME_START === -->
       <!-- Festive Mini Garland at top of Booking Modal -->
@@ -1101,7 +1111,7 @@
           <span class="text-gold-300" aria-hidden="true">✦</span>
         </div>
         <!-- === WINTER_THEME_END === -->
-        <h3 class="font-display text-3xl font-bold gold-text mt-0.5">Запись в студию «Браво»</h3>
+        <h3 id="bookingModalTitle" class="font-display text-3xl font-bold gold-text mt-0.5">Запись в студию «Браво»</h3>
       </div>
 
       <form id="bookingForm" novalidate class="space-y-4">
@@ -1201,7 +1211,7 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightboxModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+  <div id="lightboxModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Просмотр фотографий">
     <button id="closeLightboxBtn" type="button" aria-label="Закрыть фото" class="absolute top-4 right-4 p-2.5 rounded-full bg-velvet-900/80 border border-gold-500/40 text-gold-200 hover:text-white cursor-pointer">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
@@ -1277,10 +1287,29 @@
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileMenu = document.getElementById('mobileMenu');
       mobileMenuBtn.addEventListener('click', () => {
+        const willOpen = !mobileMenu.classList.contains('is-open');
         mobileMenu.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) {
+          const firstLink = mobileMenu.querySelector('a, button');
+          if (firstLink) firstLink.focus();
+        } else {
+          mobileMenuBtn.focus();
+        }
       });
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileMenu.classList.remove('is-open'));
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      // Close mobile menu on Escape.
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          mobileMenu.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.focus();
+        }
       });
 
       // 4. Discipline filters
@@ -1380,14 +1409,34 @@
         });
       });
 
+      let lastFocusedBeforeModal = null;
+
+      function getFocusable(container) {
+        return Array.from(
+          container.querySelectorAll(
+            'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.disabled && el.offsetParent !== null);
+      }
+
       function openBookingModal(discipline = '', ageGroup = '') {
         if (discipline) setCustomDropdownValue('discipline', discipline);
         if (ageGroup) setCustomDropdownValue('age', ageGroup);
+        // Save the element that opened the modal so we can return focus on close.
+        lastFocusedBeforeModal = document.activeElement;
         bookingModal.classList.add('is-open');
+        // Move focus inside the dialog for keyboard / screen-reader users.
+        const focusable = getFocusable(bookingModal);
+        (focusable[0] || bookingModal).focus();
       }
 
       function closeBookingModal() {
         bookingModal.classList.remove('is-open');
+        // Return focus to the element that opened the modal.
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+          lastFocusedBeforeModal.focus();
+          lastFocusedBeforeModal = null;
+        }
       }
 
       document.getElementById('openBookingHeroBtn').addEventListener('click', () => openBookingModal());
@@ -1839,7 +1888,9 @@
 
       function openLightbox(idx) {
         showPhoto(idx);
+        lastFocusedBeforeLightbox = document.activeElement;
         lightboxModal.classList.add('is-open');
+        document.getElementById('closeLightboxBtn').focus();
       }
 
       const posterSources = {
@@ -1858,17 +1909,20 @@
       };
 
       let returnToBookingAfterLightbox = false;
+      let lastFocusedBeforeLightbox = null;
 
       function openStandaloneLightbox(key, fromBooking = false) {
         const item = posterSources[key];
         if (!item) return;
         returnToBookingAfterLightbox = fromBooking;
+        lastFocusedBeforeLightbox = document.activeElement;
         lightboxImg.src = item.src;
         lightboxImg.alt = item.caption;
         lightboxCaption.textContent = item.caption;
         document.getElementById('prevPhotoBtn').classList.add('hidden');
         document.getElementById('nextPhotoBtn').classList.add('hidden');
         lightboxModal.classList.add('is-open');
+        document.getElementById('closeLightboxBtn').focus();
       }
 
       const origOpenLightbox = openLightbox;
@@ -1961,7 +2015,16 @@
 
       function closeLightbox() {
         lightboxModal.classList.remove('is-open');
-        if (returnToBookingAfterLightbox) {
+        if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
+          // Defer focus restore so it doesn't conflict with any return-to-booking flow.
+          const el = lastFocusedBeforeLightbox;
+          lastFocusedBeforeLightbox = null;
+          if (returnToBookingAfterLightbox) {
+            setTimeout(() => openBookingModal(), 160);
+          } else {
+            setTimeout(() => el.focus(), 0);
+          }
+        } else if (returnToBookingAfterLightbox) {
           returnToBookingAfterLightbox = false;
           setTimeout(() => openBookingModal(), 160);
         }
