@@ -248,7 +248,6 @@ html {
     }
     .winter-garland svg {
       width: 100%;
-      min-width: 960px;
       height: 30px;
       display: block;
     }
@@ -385,6 +384,97 @@ html {
       border-color: #efd07c;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(140, 1, 0, 0.92) 100%);
       box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.35);
+    }
+
+    /* ---- Enhanced winter / New Year atmosphere ---- */
+    /* Deeper, colder winter background */
+    body.winter-theme {
+      background-color: #5a0210;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(186, 230, 253, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(254, 42, 29, 0.28) 0%, rgba(212, 175, 55, 0.16) 34%, transparent 70%),
+        radial-gradient(circle at 50% 55%, rgba(147, 197, 253, 0.12) 0%, transparent 62%),
+        radial-gradient(circle at 30% 90%, rgba(125, 211, 252, 0.10) 0%, transparent 55%);
+    }
+
+    /* Frost glow on headings and the gold-text accent */
+    .winter-theme .gold-text {
+      text-shadow:
+        0 0 24px rgba(224, 242, 254, 0.35),
+        0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .winter-theme h1,
+    .winter-theme h2,
+    .winter-theme h3 {
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Frosted ice inner sheen on cards */
+    .winter-theme .gold-border-glow,
+    .winter-theme .modal-panel,
+    .winter-theme #quizCard {
+      background-image:
+        linear-gradient(180deg, rgba(224, 242, 254, 0.06) 0%, rgba(224, 242, 254, 0) 22%);
+    }
+
+    /* Icy hover shimmer on interactive cards */
+    .winter-theme .discipline-card,
+    .winter-theme .highlight-card,
+    .winter-theme .review-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .winter-theme .discipline-card:hover,
+    .winter-theme .highlight-card:hover,
+    .winter-theme .review-card:hover {
+      border-color: rgba(186, 230, 253, 0.55);
+      box-shadow:
+        0 18px 44px -10px rgba(0, 0, 0, 0.7),
+        0 0 30px -10px rgba(186, 230, 253, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* Frost strip on top of quiz/booking panels */
+    .winter-theme #quizCard::before,
+    .winter-theme .modal-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.9) 20%, #ffffff 50%, rgba(186, 230, 253, 0.9) 80%, transparent 100%);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Subtle falling-snow CSS layer behind the canvas for depth (decorative) */
+    .winter-theme::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 34;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(2px 2px at 70% 60%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 85% 20%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+        radial-gradient(2px 2px at 55% 10%, rgba(255, 255, 255, 0.4) 50%, transparent 51%);
+      background-size: 240px 240px, 300px 300px, 200px 200px, 280px 280px, 320px 320px;
+      opacity: 0.5;
+    }
+
+    /* Frosty section dividers — icy gradient lines */
+    .winter-theme section {
+      position: relative;
+    }
+    .winter-theme .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.5), transparent);
+    }
+
+    /* Respect reduced motion for the decorative overlay */
+    @media (prefers-reduced-motion: reduce) {
+      .winter-theme::after { animation: none !important; }
+      .garland-bulb-a, .garland-bulb-b, .garland-bulb-c, .winter-spin-slow { animation: none !important; }
     }
 
     /* === WINTER_THEME_END === */
