@@ -1,0 +1,9 @@
+# dependencies
+node_modules/
+
+# npm
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+*.log
