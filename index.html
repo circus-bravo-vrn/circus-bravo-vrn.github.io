@@ -53,6 +53,101 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Нужна ли специальная спортивная подготовка?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет, начинать можно с любым уровнем подготовки. В группах для новичков нагрузка выстраивается постепенно: от базовой разминки и укрепления мышц до первых элементов в акробатике, на гамаках, воздушном кольце, роликах, с обручами или на балансе."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что взять с собой на пробное занятие?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Чёрные шорты или лосины, красную или белую футболку, сменную обувь (например, сланцы) и бутылку воды. Девочкам — убранные волосы и заколки, если есть чёлка."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Выступают ли ученики на сцене?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да! Студия «Браво» регулярно проводит отчётные концерты и готовит сольные и ансамблевые номера для городских праздников и цирковых фестивалей."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли начинать, если ребёнку больше 10 лет?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, конечно! У нас есть отдельные возрастные группы, включая старшую группу — в студию приходят с нуля и в 10, и в 14, и в 16 лет. Нагрузка и элементы подбираются постепенно под ваш возраст и подготовку."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Безопасны ли занятия воздушной гимнастикой и акробатикой?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, безопасность на первом месте: все тренировки проходят под контролем опытных педагогов с обязательной разминкой, страховкой, мягкими матами и проверенным реквизитом."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Цирковая студия «Браво»",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "4"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "reviewer": { "@type": "Person", "name": "Анна Кускова" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Отличная студия, дети в восторге, рекомендую!"
+      },
+      {
+        "@type": "Review",
+        "reviewer": { "@type": "Person", "name": "Татьяна Абрасимовская" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Профессиональные тренеры, безопасно и интересно."
+      },
+      {
+        "@type": "Review",
+        "reviewer": { "@type": "Person", "name": "Кристина Меркулова" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Заниматься интересно, видно прогресс, спасибо!"
+      },
+      {
+        "@type": "Review",
+        "reviewer": { "@type": "Person", "name": "Алёна Панфёрова" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": "Лучшая цирковая студия в Воронеже, супер!"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://circus-bravo-vrn.github.io/" }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="/images/favicon.webp" />
   <link rel="preload" as="image" href="/images/hero-ring.webp" fetchpriority="high" />
   <link rel="stylesheet" href="/dist/css/tailwind.css" />
@@ -687,7 +782,9 @@
 
       <!-- Stacked Coverflow Slideshow -->
       <div class="relative reveal" id="galleryCarousel">
-        <div class="relative h-[380px] sm:h-[460px] md:h-[520px] flex items-center justify-center select-none" id="carouselStage">
+        <div class="relative h-[380px] sm:h-[460px] md:h-[520px] flex items-center justify-center select-none" id="carouselStage" role="region" aria-roledescription="carousel" aria-label="Фотогалерея студии Браво"></div>
+        <!-- Visually-hidden live region announcing the current slide for screen readers -->
+        <p id="carouselLiveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
           <!-- Populated dynamically by JS -->
         </div>
 
@@ -1232,6 +1329,7 @@
     <div class="modal-panel max-w-4xl w-full text-center">
       <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto mx-auto rounded-2xl border border-gold-400/50 shadow-2xl object-contain" />
       <p id="lightboxCaption" class="font-display text-2xl text-gold-200 mt-4"></p>
+      <p id="lightboxCounter" class="text-sm text-gold-200/70 mt-1"></p>
     </div>
     <button id="nextPhotoBtn" type="button" aria-label="Следующее фото" class="absolute right-3 sm:right-6 p-3 rounded-full bg-velvet-900/80 border border-gold-500/40 text-gold-200 hover:text-white cursor-pointer">
       <i data-lucide="chevron-right" class="w-6 h-6"></i>
@@ -1247,6 +1345,14 @@
     </div>
   </div>
 
+  <!-- Back to top -->
+  <button id="backToTopBtn" type="button" aria-label="Наверх" class="back-to-top fixed bottom-4 left-4 sm:left-6 z-40 w-12 h-12 rounded-full bg-velvet-950/70 hover:bg-velvet-900/85 border border-gold-500/45 hover:border-gold-300/80 text-gold-200 hover:text-gold-100 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md inline-flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105" aria-hidden="true" tabindex="-1">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) {
@@ -1257,12 +1363,22 @@
       const scrollProgress = document.getElementById('scrollProgress');
       const sections = document.querySelectorAll('section[id], footer[id]');
       const navLinks = document.querySelectorAll('.nav-link');
+      const backToTopBtn = document.getElementById('backToTopBtn');
 
       function onScroll() {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
         scrollProgress.style.width = pct + '%';
+
+        // Show/hide the back-to-top button and make it keyboard-focusable only
+        // when visible (keeps it out of the tab order when hidden).
+        if (backToTopBtn) {
+          const show = scrollTop > 600;
+          backToTopBtn.classList.toggle('is-visible', show);
+          backToTopBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
+          backToTopBtn.setAttribute('tabindex', show ? '0' : '-1');
+        }
 
         let currentId = '';
         sections.forEach((sec) => {
@@ -1277,6 +1393,46 @@
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      // Back to top: smooth scroll to the top of the page.
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Subtle hero parallax: the hero photo wrapper drifts slightly slower
+      // than the scroll to add depth. We translate the <picture> wrapper (not
+      // the <img>) so the image's own base offset stays intact. Disabled for
+      // reduced-motion users and only runs while the hero is in the viewport.
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const heroSection = document.getElementById('hero');
+      const heroParallaxEls = document.querySelectorAll('#hero picture');
+      let parallaxRafId = null;
+      function updateHeroParallax() {
+        parallaxRafId = null;
+        if (!heroSection || heroParallaxEls.length === 0) return;
+        const rect = heroSection.getBoundingClientRect();
+        // Only apply while the hero is (at least partially) in view.
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const offset = Math.min(rect.height, window.innerHeight) * 0.12;
+        const progress = Math.max(0, Math.min(1, -rect.top / (rect.height || 1)));
+        const shift = progress * offset;
+        heroParallaxEls.forEach((el) => {
+          el.style.transform = `translateY(${shift.toFixed(2)}px)`;
+        });
+      }
+      function onParallaxScroll() {
+        if (prefersReducedMotion) return;
+        if (parallaxRafId == null) {
+          parallaxRafId = window.requestAnimationFrame(updateHeroParallax);
+        }
+      }
+      if (!prefersReducedMotion) {
+        window.addEventListener('scroll', onParallaxScroll, { passive: true });
+        window.addEventListener('resize', onParallaxScroll, { passive: true });
+        updateHeroParallax();
+      }
 
       // 2. Reveal on scroll
       const revealEls = document.querySelectorAll('.reveal');
@@ -1353,6 +1509,7 @@
 
       // 6. Booking Modal
       const bookingModal = document.getElementById('bookingModal');
+      installFocusTrap(bookingModal);
       const disciplineSelect = document.getElementById('disciplineSelect');
       const ageGroupSelect = document.getElementById('ageGroupSelect');
       const bookingForm = document.getElementById('bookingForm');
@@ -1428,6 +1585,32 @@
             'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
           )
         ).filter((el) => !el.disabled && el.offsetParent !== null);
+      }
+
+      // Focus trap: keep Tab/Shift+Tab cycling inside the modal so focus never
+      // escapes to the page background while a dialog is open.
+      function installFocusTrap(modal) {
+        modal.addEventListener('keydown', (e) => {
+          if (e.key !== 'Tab') return;
+          const focusable = getFocusable(modal);
+          if (focusable.length === 0) {
+            e.preventDefault();
+            if (modal.contains(document.activeElement)) modal.focus();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          const active = document.activeElement;
+          if (e.shiftKey) {
+            if (active === first || !modal.contains(active)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (active === last || !modal.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
       }
 
       function openBookingModal(discipline = '', ageGroup = '') {
@@ -1797,9 +1980,12 @@
       const carouselStage = document.getElementById('carouselStage');
       const carouselCaption = document.getElementById('carouselCaption');
       const carouselDots = document.getElementById('carouselDots');
+      const carouselLiveRegion = document.getElementById('carouselLiveRegion');
       const lightboxModal = document.getElementById('lightboxModal');
+      installFocusTrap(lightboxModal);
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
       let activeSlide = 0;
       let currentPhotoIndex = 0;
 
@@ -1807,6 +1993,11 @@
         const total = galleryPhotos.length;
         carouselStage.innerHTML = '';
         carouselDots.innerHTML = '';
+        // Announce the current slide position to assistive tech.
+        const cur = galleryPhotos[activeSlide];
+        if (carouselLiveRegion && cur) {
+          carouselLiveRegion.textContent = `Слайд ${activeSlide + 1} из ${total}: ${cur.caption}`;
+        }
 
         galleryPhotos.forEach((item, idx) => {
           let offset = idx - activeSlide;
@@ -1819,6 +2010,11 @@
           const slide = document.createElement('button');
           slide.type = 'button';
           slide.className = 'absolute rounded-2xl overflow-hidden gold-border-glow bg-velvet-950 transition-all duration-500 ease-out cursor-pointer focus:outline-none';
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', 'slide');
+          slide.setAttribute('aria-label', `Слайд ${idx + 1} из ${total}: ${item.caption}`);
+          slide.setAttribute('aria-hidden', absOff === 0 ? 'false' : 'true');
+          if (absOff === 0) slide.setAttribute('aria-current', 'true');
           slide.style.width = absOff === 0 ? 'min(74vw, 390px)' : 'min(58vw, 290px)';
           slide.style.height = absOff === 0 ? '100%' : '82%';
           slide.style.zIndex = String(20 - absOff * 5);
@@ -1898,6 +2094,9 @@
           lightboxImg.src = item.src;
           lightboxImg.alt = item.caption;
           lightboxCaption.textContent = item.caption;
+          if (lightboxCounter) {
+            lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${galleryPhotos.length}`;
+          }
           if (lightboxImg.complete) {
             lightboxImg.classList.remove('is-swapping');
           } else {
@@ -1940,6 +2139,10 @@
         lightboxImg.src = item.src;
         lightboxImg.alt = item.caption;
         lightboxCaption.textContent = item.caption;
+        if (lightboxCounter) {
+          lightboxCounter.textContent = '';
+          lightboxCounter.classList.add('hidden');
+        }
         document.getElementById('prevPhotoBtn').classList.add('hidden');
         document.getElementById('nextPhotoBtn').classList.add('hidden');
         lightboxModal.classList.add('is-open');
@@ -1951,6 +2154,7 @@
         returnToBookingAfterLightbox = false;
         document.getElementById('prevPhotoBtn').classList.remove('hidden');
         document.getElementById('nextPhotoBtn').classList.remove('hidden');
+        if (lightboxCounter) lightboxCounter.classList.remove('hidden');
         origOpenLightbox(idx);
       };
 
