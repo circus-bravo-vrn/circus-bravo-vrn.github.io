@@ -394,6 +394,33 @@ html {
       border-color: rgba(186, 230, 253, 0.52);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px -10px rgba(186, 230, 253, 0.3);
     }
+    /* Lightbox: winter-ambiance backdrop (not black) + richer open animation.
+       The backdrop is a deep velvet-red winter gradient with a warm glow, and a
+       soft backdrop-blur lets the real site layout show through behind it. */
+    .winter-theme #lightboxModal {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(254, 42, 29, 0.18) 0%, rgba(251, 6, 9, 0.08) 28%, transparent 60%),
+        linear-gradient(180deg, rgba(90, 2, 16, 0.9) 0%, rgba(58, 0, 12, 0.94) 55%, rgba(30, 0, 6, 0.96) 100%);
+      -webkit-backdrop-filter: blur(7px) saturate(0.85);
+      backdrop-filter: blur(7px) saturate(0.85);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.36s ease;
+    }
+    /* Panel opens with a smoother, slightly larger scale + upward drift. */
+    .winter-theme #lightboxModal .modal-panel {
+      transform: translateY(26px) scale(0.92);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .winter-theme #lightboxModal.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    /* Image fades/scales in on open and cross-fades on navigation. */
+    .winter-theme #lightboxImg {
+      transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .winter-theme #lightboxImg.is-swapping {
+      opacity: 0;
+      transform: scale(0.98);
+    }
     .winter-theme #quickContactToggle {
       border-color: rgba(186, 230, 253, 0.48);
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 18px -4px rgba(186, 230, 253, 0.35);
