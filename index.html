@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#6b0000" />
+  <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Браво" />
+  <link rel="apple-touch-icon" href="/images/icon-192.png" />
   <title>Цирковая студия «Браво» Воронеж — Акробатика, аэройога, воздушное кольцо, ролики, ЛФК (3+)</title>
   <meta name="description" content="Цирковая студия «Браво» в Воронеже (ул. Хользунова, 78А и ул. Владимира Невского, 13): набор детей от 3 лет и взрослых. Акробатика, аэройога, воздушное кольцо, ролики, обручи, жонглирование, эквилибристика, ЛФК 6+. Пробное занятие 400 ₽. Запись: +7 (920) 400-64-38." />
   <meta name="keywords" content="цирковая студия браво воронеж, акробатика для детей воронеж, аэройога воронеж, воздушное кольцо воронеж, ролики воронеж, лфк воронеж, хользунова 78а, владимира невского 13, цирковая школа браво" />
@@ -158,6 +161,27 @@
 </head>
 <body class="winter-theme antialiased selection:bg-gold-500 selection:text-velvet-950">
 
+  <!-- Skip-to-content link for keyboard / screen-reader users -->
+  <a href="#mainContent" class="skip-link">Перейти к содержимому</a>
+
+  <!-- Winter page preloader -->
+  <div id="pagePreloader" class="page-preloader" aria-hidden="true">
+    <div class="page-preloader__inner">
+      <img src="/images/logo.webp" alt="" class="page-preloader__logo" />
+      <svg class="page-preloader__spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="3.1" y1="12" x2="20.9" y2="12" />
+        <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+        <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
+        <polyline points="9 5 12 2 15 5" />
+        <polyline points="9 19 12 22 15 19" />
+        <polyline points="5 9 2 12 5 15" />
+        <polyline points="19 9 22 12 19 15" />
+      </svg>
+      <p class="page-preloader__text">Загрузка…</p>
+    </div>
+  </div>
+
   <!-- Golden Scroll Progress Bar -->
   <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-gold-600 via-gold-300 to-gold-500 z-50 transition-all duration-75" style="width: 0%"></div>
 
@@ -260,7 +284,7 @@
 
 
   <!-- Hero Section -->
-  <main id="mainContent">
+  <main id="mainContent" tabindex="-1">
   <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-14 overflow-hidden">
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"><picture><img src="/images/hero-ring.webp" alt="Девушка на воздушном кольце в студии Браво" class="h-[92%] w-auto max-w-none max-h-full mx-auto object-contain -translate-y-8 sm:-translate-y-10 opacity-85 hero-photo-fade"  srcset="/images/hero-ring-640.webp 640w, /images/hero-ring-960.webp 960w, /images/hero-ring.webp 1080w" sizes="(max-width:768px) 100vw, 45vw" decoding="async" /></picture></div>
     <div class="absolute inset-0 bg-gradient-to-b from-velvet-950/65 via-velvet-900/35 to-velvet-900/90"></div>
@@ -1323,6 +1347,15 @@
     <button id="closeLightboxBtn" type="button" aria-label="Закрыть фото" class="absolute top-4 right-4 p-2.5 rounded-full bg-velvet-900/80 border border-gold-500/40 text-gold-200 hover:text-white cursor-pointer">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
+    <button id="sharePhotoBtn" type="button" aria-label="Поделиться фото" class="absolute top-4 right-20 sm:right-24 p-2.5 rounded-full bg-velvet-900/80 border border-gold-500/40 text-gold-200 hover:text-white cursor-pointer" title="Поделиться фото">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
     <button id="prevPhotoBtn" type="button" aria-label="Предыдущее фото" class="absolute left-3 sm:left-6 p-3 rounded-full bg-velvet-900/80 border border-gold-500/40 text-gold-200 hover:text-white cursor-pointer">
       <i data-lucide="chevron-left" class="w-6 h-6"></i>
     </button>
@@ -1355,6 +1388,19 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Hide the page preloader once the page (and assets) have loaded.
+      const preloader = document.getElementById('pagePreloader');
+      const hidePreloader = () => {
+        if (preloader && !preloader.classList.contains('is-loaded')) {
+          preloader.classList.add('is-loaded');
+        }
+      };
+      if (preloader) {
+        window.addEventListener('load', hidePreloader);
+        // Fallback: never let the preloader block the page longer than 3.5s.
+        setTimeout(hidePreloader, 3500);
+      }
+
       if (window.lucide) {
         lucide.createIcons();
       }
@@ -2258,6 +2304,48 @@
       document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
       document.getElementById('prevPhotoBtn').addEventListener('click', () => showPhoto(currentPhotoIndex - 1));
       document.getElementById('nextPhotoBtn').addEventListener('click', () => showPhoto(currentPhotoIndex + 1));
+
+      // Share the currently shown photo: native Web Share when available,
+      // otherwise copy the image URL to the clipboard.
+      const sharePhotoBtn = document.getElementById('sharePhotoBtn');
+      if (sharePhotoBtn) {
+        sharePhotoBtn.addEventListener('click', async () => {
+          const imgUrl = lightboxImg.src;
+          const shareData = {
+            title: 'Цирковая студия «Браво»',
+            text: lightboxCaption.textContent || 'Фото из студии «Браво»',
+          };
+          // Try to share the image itself on supporting platforms.
+          if (navigator.canShare && imgUrl) {
+            try {
+              shareData.files = [];
+              const res = await fetch(imgUrl);
+              const blob = await res.blob();
+              const file = new File([blob], 'bravo-photo.jpg', { type: blob.type });
+              if (navigator.canShare({ files: [file] })) {
+                shareData.files = [file];
+              }
+            } catch (_) { /* fall back to URL-only share */ }
+          }
+          try {
+            if (navigator.share) {
+              await navigator.share(shareData);
+            } else {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(imgUrl);
+                showToast('Скопировано', 'Ссылка на фото скопирована в буфер обмена.');
+              } else {
+                showToast('Скопировано', imgUrl);
+              }
+            }
+          } catch (err) {
+            // User cancelled share or it failed — silently ignore cancel.
+            if (err && err.name !== 'AbortError') {
+              showToast('Не удалось', 'Не удалось поделиться — скопируйте ссылку вручную.');
+            }
+          }
+        });
+      }
       lightboxModal.addEventListener('click', (e) => {
         if (e.target === lightboxModal) closeLightbox();
       });
