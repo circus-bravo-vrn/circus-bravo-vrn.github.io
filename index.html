@@ -1077,7 +1077,18 @@
         <path d="M12 3C6.477 3 2 6.805 2 11.5c0 2.382 1.153 4.534 3.012 6.08-.165 1.132-.64 2.26-1.367 3.058-.232.255.004.657.342.582 1.564-.346 3.076-1.055 4.183-1.787A11.4 11.4 0 0 0 12 20c5.523 0 10-3.805 10-8.5S17.523 3 12 3z"/>
       </svg>
       <!-- === WINTER_THEME_START === -->
-      <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-sky-200 text-velvet-950 text-[11px] font-bold flex items-center justify-center shadow-md pointer-events-none" aria-hidden="true">❄</span>
+      <span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-sky-200 text-velvet-950 flex items-center justify-center shadow-md pointer-events-none" aria-hidden="true">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="2" x2="12" y2="22" />
+          <line x1="3.1" y1="12" x2="20.9" y2="12" />
+          <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+          <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
+          <polyline points="9 5 12 2 15 5" />
+          <polyline points="9 19 12 22 15 19" />
+          <polyline points="5 9 2 12 5 15" />
+          <polyline points="19 9 22 12 19 15" />
+        </svg>
+      </span>
       <!-- === WINTER_THEME_END === -->
     </button>
   </div>
@@ -2237,22 +2248,14 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // Pause when the tab is hidden or the hero scrolls out of view —
-        // no need to burn CPU on off-screen / background snow.
+        // Pause only when the tab/window is hidden — no need to burn CPU on
+        // background snow. The snow canvas is position:fixed and always fills
+        // the viewport, so we must NOT pause when the hero scrolls out of view
+        // (that would freeze the snow while the user scrolls down the page).
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) stop();
           else start();
         });
-        const heroEl = document.getElementById('hero');
-        if (heroEl && 'IntersectionObserver' in window) {
-          const heroObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) start();
-              else stop();
-            });
-          }, { threshold: 0 });
-          heroObserver.observe(heroEl);
-        }
 
         start();
       })();
